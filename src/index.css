@@ -1,0 +1,256 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Roboto+Slab:wght@100..900&display=swap');
+
+@theme {
+    --font-lora: "Lora", serif;
+    --font-roboto-slab: "Roboto Slab", serif;
+    --color-primaryColor: #B8D6E0;
+    --color-secondaryColor: #333;
+}
+
+@layer base {
+    body {
+        @apply font-roboto-slab text-[--color-secondaryColor];
+    }
+
+    h1 {
+        font-size: 46px;
+    }
+
+    h2 {
+        font-size: 30px;
+    }
+
+    h3 {
+        font-size: 24px;
+    }
+
+    h4 {
+        font-size: 20px;
+    }
+
+    h5 {
+        font-size: 18px;
+    }
+
+    h6 {
+        font-size: 16px;
+    }
+
+    p {
+        font-size: 15px;
+        font-family: var(--font-lora);
+    }
+}
+
+@layer components {
+
+    .primaryBtn {
+        @apply bg-secondaryColor text-white py-2 rounded-[4px] uppercase px-8;
+    }
+
+    .sectionHeading {
+        @apply uppercase font-bold;
+    }
+
+    .pagePadding {
+        @apply px-[360px];
+    }
+
+    .icon_div::before {
+        content: "";
+        background-color: var(--color-primaryColor);
+        width: 50px;
+        height: 2px;
+        position: absolute;
+        top: 50%;
+        left: 0;
+    }
+
+    .icon_div::after {
+        content: "";
+        background-color: var(--color-primaryColor);
+        width: 50px;
+        height: 2px;
+        position: absolute;
+        top: 50%;
+        right: 0;
+    }
+
+
+
+    .rr--has-stroke .rr--on .rr--svg {
+        fill: var(--color-primaryColor) !important;
+        stroke: var(--color-primaryColor) !important;
+    }
+
+    .rr--has-stroke .rr--off .rr--svg {
+        stroke: var(--color-primaryColor) !important;
+        fill: none !important;
+    }
+
+    [class^="number-slide"],
+    [class*=" number-slide"] {
+        background: grey;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 50px;
+        color: #fff;
+        font-weight: 500;
+        height: 300px;
+        max-height: 100vh;
+    }
+
+    .navigation-wrapper {
+        position: relative;
+        height: calc(100vh - 140px);
+    }
+
+    .dots {
+        display: flex;
+        padding: 10px 0;
+        justify-content: center;
+    }
+
+    .dot {
+        border: none;
+        width: 10px;
+        height: 10px;
+        background: #c5c5c5;
+        border-radius: 50%;
+        margin: 0 5px;
+        padding: 5px;
+        cursor: pointer;
+    }
+
+    .dot:focus {
+        outline: none;
+    }
+
+    .dot.active {
+        background: #000;
+    }
+
+    .arrow {
+        width: 50px;
+        height: 50px;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        -webkit-transform: translateY(-50%);
+        fill: white;
+        cursor: pointer;
+        border-radius: 10%;
+        padding: 18px;
+        background: #000;
+    }
+
+    .arrow--left {
+        left: 300px;
+    }
+
+    .arrow--right {
+        left: auto;
+        right: 300px;
+    }
+
+    .swiper_text {
+        width: 100%;
+    }
+
+    .swiper-slide_img {
+        background-position: center;
+        background-size: cover;
+        display: flex !important;
+        justify-content: center !important;
+    }
+
+    .swiper_img .swiper-slide-active {
+        scale: 1.3;
+        height: 100%;
+    }
+
+    .swiper_img .swiper-slide-active img {
+        height: 100%;
+        border: 2px solid var(--color-primaryColor);
+
+    }
+
+    .swiper_img {
+        max-width: 420px;
+    }
+
+    .swiper-slide_img img {
+        width: 100px;
+        height: 100px;
+        border-radius: 9999px;
+    }
+
+    .arrival_img::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        transition: all 0.6s ease-out 0s;
+    }
+
+    .arrival_img:hover::before {
+        background-color: var(--color-primaryColor);
+        left: 50%;
+        right: 50%;
+        opacity: .4;
+    }
+
+    .recent .swiper {
+        width: 100%;
+        height: 100%;
+    }
+
+    .recent .swiper-slide {
+        text-align: left;
+        /* Center slide text vertically */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .recent .swiper-slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    .recent .swiper-navigation-icon{
+        cursor: pointer;
+        border-radius: 10%;
+        padding: 16px;
+        color: white;
+        background-color: black;
+    }
+
+
+}
+
+@layer utilities {
+    .container {
+        @apply mx-auto;
+        /* 
+        @media (min-width: 96rem) {
+            max-width: 1750px;
+        }
+        */
+    }
+
+    .main .menu {
+        @apply space-x-6 uppercase;
+    }
+
+    .main .menu a.active {
+        @apply underline underline-offset-8 font-semibold decoration-2 text-amber-800;
+    }
+}
